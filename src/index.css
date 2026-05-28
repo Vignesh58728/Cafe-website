@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff8f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #e1d8d4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #944a1c;
+}
+
+/* Material Outlined Symbols Config */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Organic Asymmetrical Shape */
+.organic-shape {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  background: rgba(255, 248, 245, 0.7);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(148, 74, 28, 0.12);
+}
+.glass-dark {
+  background: rgba(30, 27, 24, 0.85);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Inline SVG Textures for Premium Material feel */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+.stone-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='stoneNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23stoneNoise)'/%3E%3C/svg%3E"), 
+                   linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.03));
+  background-blend-mode: overlay;
+}
+
+/* Custom Floating Animations */
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+.float-animation-slow {
+  animation: float 9s ease-in-out infinite;
+}
+.float-animation-fast {
+  animation: float 4.5s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
+  50% { transform: translateY(-16px) rotateX(8deg) rotateY(4deg); }
+  100% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
+}
+
+.depth-shadow {
+  box-shadow: 0 35px 70px -15px rgba(119, 52, 6, 0.15), 0 20px 40px -20px rgba(0, 0, 0, 0.2);
+}
+.perspective-container {
+  perspective: 1600px;
+}
+
+/* Trailing Custom Cursor styles */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #944a1c;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(148, 74, 28, 0.35);
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: width 0.3s cubic-bezier(0.19, 1, 0.22, 1), 
+              height 0.3s cubic-bezier(0.19, 1, 0.22, 1), 
+              background-color 0.3s, 
+              border-color 0.3s;
+}
+.cursor-hover .cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: #aa3611;
+}
+.cursor-hover .cursor-ring {
+  width: 60px;
+  height: 60px;
+  border-color: #aa3611;
+  background: rgba(170, 54, 17, 0.05);
+}
+
+/* 3D Tilt Card Effects & Sheen Highlight */
+.hover-3d {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15), box-shadow 0.4s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.hover-3d-child {
+  transform: translateZ(30px);
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hover-3d:hover .sheen {
+  opacity: 1;
+}
+
+/* Scroll-triggered reveal animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+}
+
+.scroll-reveal-text span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal-text.active span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Infinite Values Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.marquee-inner:hover {
+  animation-play-state: paused;
+}
+
+/* Fly to Cart Particle */
+.fly-particle {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #aa3611;
+  box-shadow: 0 0 12px #ff9f6a, 0 0 20px #aa3611;
+  pointer-events: none;
+  z-index: 100000;
+  transition: transform 0.8s cubic-bezier(0.075, 0.82, 0.165, 1), opacity 0.8s;
+}
+
+/* Hide cursor globally when customized custom cursor is mounted */
+.custom-cursor-active {
+  cursor: none;
+}
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active select,
+.custom-cursor-active input,
+.custom-cursor-active textarea,
+.custom-cursor-active .hover-3d,
+.custom-cursor-active .menu-tab {
+  cursor: none !important;
+}
